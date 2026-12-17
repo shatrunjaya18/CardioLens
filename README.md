@@ -21,6 +21,12 @@ python manage.py runserver
 ```
 Visit http://127.0.0.1:8000/
 
+## Deploy to Render
+
+The repository includes `render.yaml` for a free Render web service. In Render, choose **New → Blueprint**, connect `shatrunjaya18/CardioLens`, and apply the `cardiolens` service. The blueprint installs the required packages, collects static files, migrates the database, and starts Django with Gunicorn. Render generates the production `SECRET_KEY` automatically.
+
+This free demo uses SQLite on Render's temporary filesystem. Accounts and other database changes can be lost when the service restarts, spins down, or redeploys. Free Render web services also sleep after 15 minutes without traffic. Use persistent storage and a durable database before relying on it for ongoing use.
+
 First training needs internet to download `https://raw.githubusercontent.com/plotly/datasets/master/heart.csv`, or put a compatible CSV in `data/heart.csv`. Required feature columns: age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal; target column `target` or `num`. Official UCI dataset info: https://archive.ics.uci.edu/dataset/45/heart+disease
 
 ## Structure
