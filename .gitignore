@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+models/*.joblib
+models/model_metadata.json
+reports/*.csv
+data/heart.csv
+Screens.docx
+New Text Document.txt
+0).astype(int)
+heart_app/templates/heart_app.zip
